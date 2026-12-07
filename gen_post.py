@@ -114,6 +114,12 @@ def slugify(title: str) -> str:
     s = re.sub(r"[^\w가-힣]+", "-", title).strip("-")
     return s[:40] or "post"
 
+def screen_title(title: str) -> str:
+    """화면의 큰 제목(h1) — 제목 끝의 검색용 꼬리말(' | 후곡 신수학' 등)을 뗀다(12-07 원장 "떼 줘").
+    글 목록(build_index)이 <title> 에서 제목을 꺼내는 규칙(첫 ' | ' 앞)과 같다.
+    <title>·공유 정보(og)·검색용 정보(JSON-LD)에는 꼬리말이 붙은 제목을 그대로 둔다."""
+    return title.split(" | ")[0].strip() or title
+
 PAGE = """<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | 신수학학원 후곡캠퍼스</title>
@@ -124,7 +130,7 @@ PAGE = """<!doctype html>
 """ + HEAD_LINKS + """</head><body>
 <header><a href="../">신수학학원 후곡캠퍼스</a> · <a href="./">학교별 시험 정보</a></header>
 <main>
-<h1>{title}</h1>
+<h1>{h1}</h1>
 <div class="meta">{date} · 신수학학원 후곡캠퍼스 (일산 후곡 학원가)</div>
 {body}
 <div class="tags">{tags}</div>
@@ -182,7 +188,7 @@ def main():
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": date, "inLanguage": "ko",
                      "author": {"@type": "Organization", "name": "신수학학원 후곡캠퍼스"}, "publisher": {"@type": "Organization", "name": "신수학학원 후곡캠퍼스"},
                      "mainEntityOfPage": url, "about": tags[:10]}, ensure_ascii=False)
-    page = PAGE.format(title=html.escape(title), desc=html.escape(desc), url=url, ld=ld, date=date, body=md_to_html(body_md),
+    page = PAGE.format(title=html.escape(title), h1=html.escape(screen_title(title)), desc=html.escape(desc), url=url, ld=ld, date=date, body=md_to_html(body_md),
                        tags=" ".join("#" + t for t in tags[:30]))
     POSTS.joinpath(fname).write_text(page, encoding="utf-8")
     n = build_index(); build_sitemap()
