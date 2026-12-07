@@ -15,6 +15,17 @@ DOCS = ROOT / "docs"
 POSTS = DOCS / "posts"
 SITE = "https://shinsuhak.kr"
 FORBIDDEN = ["최고의", "1등 학원", "100점으로", "→ 100점", "점 상승", "등급 상승 보장", "MathDNA", "클로드", "Claude", "GPT"]
+# 12-07 글 쪽 꾸밈 = docs/posts/post.css 한 장(홈 화면과 같은 색·글꼴). 글마다 꾸밈을 박아 넣지 않고 이 묶음만 넣는다.
+#   글 쪽(PAGE)과 글 목록 쪽(build_index)이 함께 쓴다. 중괄호를 넣지 말 것(PAGE 는 str.format 틀).
+HEAD_LINKS = (
+    '<meta name="theme-color" content="#fbf6ec">\n'
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+    '<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">\n'
+    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
+    '<link rel="stylesheet" href="post.css">\n'
+)
+FOOTER = "신수학학원 후곡캠퍼스 · 경기도 고양시 일산서구 일산로 574, 301호 · 010-5392-3917"
 
 def parse(md: str):
     """주간 초안 형식: `# 제목` / `# 본문` / `# 태그 (N개)` / 그 밖의 `# 그림`·`# 출처…` 절은 버린다.
@@ -110,15 +121,7 @@ PAGE = """<!doctype html>
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{ld}</script>
-<style>
-:root{{--camel:#8A6A3C;--cream:#F5EDDD;--deep:#4A3826;--ink:#1a1a1a;--muted:#6b5f52}}
-body{{margin:0;font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#fff;line-height:1.75}}
-header{{background:var(--cream);padding:18px 16px;font-size:14px}} header a{{color:var(--deep);text-decoration:none;font-weight:700}}
-main{{max-width:720px;margin:0 auto;padding:24px 16px 48px}} h1{{font-size:24px;color:var(--deep);line-height:1.35}} h2{{font-size:19px;color:var(--deep);margin-top:28px}} h3{{font-size:17px}}
-.meta{{color:var(--muted);font-size:13px;margin-bottom:20px}} table{{border-collapse:collapse;width:100%;font-size:15px}} td,th{{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}}
-.cta{{margin-top:36px;padding:18px;background:var(--cream);border-radius:14px}} .cta a{{display:inline-block;margin:6px 8px 0 0;padding:10px 14px;border-radius:10px;background:var(--camel);color:#fff;text-decoration:none;font-weight:700}} .cta a.s{{background:#fff;color:var(--camel);border:1px solid var(--camel)}}
-.tags{{color:var(--muted);font-size:13px;margin-top:24px}} footer{{font-size:13px;color:var(--muted);text-align:center;padding:24px 16px}}
-</style></head><body>
+""" + HEAD_LINKS + """</head><body>
 <header><a href="../">신수학학원 후곡캠퍼스</a> · <a href="./">학교별 시험 정보</a></header>
 <main>
 <h1>{title}</h1>
@@ -128,7 +131,7 @@ main{{max-width:720px;margin:0 auto;padding:24px 16px 48px}} h1{{font-size:24px;
 <div class="cta"><strong>우리 아이 지금 어디서 막혀 있을까요?</strong><br>일산 후곡 학원가 신수학학원 — 20년 경력 원장이 남은 풀이를 보고 멈춘 자리를 찾습니다. 한 반 5~6명.<br>
 <a href="https://booking.naver.com/booking/12/bizes/1596630">입학 상담 예약 (40분, 무료)</a><a class="s" href="https://m.place.naver.com/place/1096140891/home">네이버 지도</a><a class="s" href="../">학원 소개</a></div>
 </main>
-<footer>신수학학원 후곡캠퍼스 · 경기도 고양시 일산서구 일산로 574, 301호 · 010-5392-3917</footer>
+<footer>""" + FOOTER + """</footer>
 </body></html>"""
 
 def build_index():
@@ -138,12 +141,13 @@ def build_index():
         t = re.search(r"<title>(.*?) \| ", p.read_text(encoding="utf-8"))
         d = p.name[:10]
         title = html.escape(html.unescape(t.group(1))) if t else p.stem  # 09-30 이중 이스케이프(&amp;quot;) 수리
-        items.append(f'<li><a href="{p.name}">{title}</a> <span class="d">{d}</span></li>')
+        items.append(f'<li><a href="{p.name}"><span class="d">{d}</span><span class="t">{title}</span></a></li>')
         recent.append((p.name, d, title))
     POSTS.joinpath("index.html").write_text(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학교별 시험 정보 | 신수학학원 후곡캠퍼스</title><meta name="description" content="일산 지역 고등학교·중학교 시험 일정, 출제 경향, 내신 대비 글 모음. 신수학학원 후곡캠퍼스."><link rel="canonical" href="{SITE}/posts/">
-<style>body{{margin:0;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.7;color:#1a1a1a}}header{{background:#F5EDDD;padding:18px 16px;font-size:14px}}header a{{color:#4A3826;text-decoration:none;font-weight:700}}main{{max-width:720px;margin:0 auto;padding:24px 16px 48px}}h1{{color:#4A3826;font-size:22px}}li{{margin:10px 0}}a{{color:#8A6A3C}}.d{{color:#6b5f52;font-size:13px;margin-left:8px}}</style></head>
-<body><header><a href="../">신수학학원 후곡캠퍼스</a></header><main><h1>학교별 시험 정보</h1><p>일산 지역 학교의 시험 일정·출제 경향·내신 대비 글입니다. 매주 한 편씩 올립니다.</p><ul>{''.join(items)}</ul></main></body></html>""", encoding="utf-8")
+{HEAD_LINKS}</head>
+<body class="list"><header><a href="../">신수학학원 후곡캠퍼스</a></header><main><h1>학교별 시험 정보</h1><p>일산 지역 학교의 시험 일정·출제 경향·내신 대비 글입니다. 매주 한 편씩 올립니다.</p><ul class="posts">{''.join(items)}</ul></main>
+<footer>{FOOTER}</footer></body></html>""", encoding="utf-8")
     # 09-30 홈 화면 <!--POSTS--> 칸에 최근 3편 반영 (표식 밖은 건드리지 않음 — 네이버 소유확인 태그 보존)
     home = DOCS / "index.html"; src = home.read_text(encoding="utf-8")
     if src.count("<!--POSTS-->") == 1 and src.count("<!--/POSTS-->") == 1:
