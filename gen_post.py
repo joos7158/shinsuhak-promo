@@ -15,17 +15,6 @@ DOCS = ROOT / "docs"
 POSTS = DOCS / "posts"
 SITE = "https://shinsuhak.kr"
 FORBIDDEN = ["최고의", "1등 학원", "100점으로", "→ 100점", "점 상승", "등급 상승 보장", "MathDNA", "클로드", "Claude", "GPT"]
-# 12-07 글 쪽 꾸밈 = docs/posts/post.css 한 장(홈 화면과 같은 색·글꼴). 글마다 꾸밈을 박아 넣지 않고 이 묶음만 넣는다.
-#   글 쪽(PAGE)과 글 목록 쪽(build_index)이 함께 쓴다. 중괄호를 넣지 말 것(PAGE 는 str.format 틀).
-HEAD_LINKS = (
-    '<meta name="theme-color" content="#fbf6ec">\n'
-    '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">\n'
-    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">\n'
-    '<link rel="stylesheet" href="post.css">\n'
-)
-FOOTER = "신수학학원 후곡캠퍼스 · 경기도 고양시 일산서구 일산로 574, 301호 · 010-5392-3917"
 
 def parse(md: str):
     """주간 초안 형식: `# 제목` / `# 본문` / `# 태그 (N개)` / 그 밖의 `# 그림`·`# 출처…` 절은 버린다.
@@ -116,7 +105,6 @@ def slugify(title: str) -> str:
 
 def screen_title(title: str) -> str:
     """화면의 큰 제목(h1) — 제목 끝의 검색용 꼬리말(' | 후곡 신수학' 등)을 뗀다(12-07 원장 "떼 줘").
-    글 목록(build_index)이 <title> 에서 제목을 꺼내는 규칙(첫 ' | ' 앞)과 같다.
     <title>·공유 정보(og)·검색용 정보(JSON-LD)에는 꼬리말이 붙은 제목을 그대로 둔다."""
     return title.split(" | ")[0].strip() or title
 
@@ -127,39 +115,86 @@ PAGE = """<!doctype html>
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:type" content="article"><meta property="og:url" content="{url}">
 <script type="application/ld+json">{ld}</script>
-""" + HEAD_LINKS + """</head><body>
-<header><a href="../">신수학학원 후곡캠퍼스</a> · <a href="./">학교별 시험 정보</a></header>
-<main>
-<h1>{h1}</h1>
-<div class="meta">{date} · 신수학학원 후곡캠퍼스 (일산 후곡 학원가)</div>
-{body}
-<div class="tags">{tags}</div>
-<div class="cta"><strong>우리 아이 지금 어디서 막혀 있을까요?</strong><br>일산 후곡 학원가 신수학학원 — 20년 경력 원장이 남은 풀이를 보고 멈춘 자리를 찾습니다. 한 반 5~6명.<br>
-<a href="https://booking.naver.com/booking/12/bizes/1596630">입학 상담 예약 (40분, 무료)</a><a class="s" href="https://m.place.naver.com/place/1096140891/home">네이버 지도</a><a class="s" href="../">학원 소개</a></div>
-</main>
-<footer>""" + FOOTER + """</footer>
-</body></html>"""
+<meta name="theme-color" content="#fffefa">
+{header}
+<div class="wrap j-wrap"><div class="j-reader">
+  <a class="j-back" href="/posts/"><span aria-hidden="true">←</span> 글 목록</a>
+  <article class="j-article">
+    <div class="j-byline"><a href="/posts/?topic={topic_url}">{topic}</a>
+    <time datetime="{date}">{day}</time></div>
+    <h1>{h1}</h1>
+    <div class="j-body">{body}</div>
+  </article>
+  <aside class="j-visit" aria-label="입학 상담">
+    <a href="/#visit">처음 오시는 날 · 상담 안내 <span aria-hidden="true">→</span></a>
+    <a href="https://booking.naver.com/booking/12/bizes/1596630">입학 상담 예약 <span aria-hidden="true">↗</span></a>
+  </aside>
+  <section class="j-related"><h2>함께 읽을 글</h2><ul>{related}</ul>
+    <a class="j-back" href="/posts/"><span aria-hidden="true">←</span> 글 목록</a>
+  </section>
+</div></div>{footer}"""
 
-def build_index():
-    items = []; recent = []
-    for p in sorted(POSTS.glob("*.html"), reverse=True):
-        if p.name == "index.html": continue
-        t = re.search(r"<title>(.*?) \| ", p.read_text(encoding="utf-8"))
-        d = p.name[:10]
-        title = html.escape(html.unescape(t.group(1))) if t else p.stem  # 09-30 이중 이스케이프(&amp;quot;) 수리
-        items.append(f'<li><a href="{p.name}"><span class="d">{d}</span><span class="t">{title}</span></a></li>')
-        recent.append((p.name, d, title))
-    POSTS.joinpath("index.html").write_text(f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>학교별 시험 정보 | 신수학학원 후곡캠퍼스</title><meta name="description" content="일산 지역 고등학교·중학교 시험 일정, 출제 경향, 내신 대비 글 모음. 신수학학원 후곡캠퍼스."><link rel="canonical" href="{SITE}/posts/">
-{HEAD_LINKS}</head>
-<body class="list"><header><a href="../">신수학학원 후곡캠퍼스</a></header><main><h1>학교별 시험 정보</h1><p>일산 지역 학교의 시험 일정·출제 경향·내신 대비 글입니다. 매주 한 편씩 올립니다.</p><ul class="posts">{''.join(items)}</ul></main>
-<footer>{FOOTER}</footer></body></html>""", encoding="utf-8")
-    # 09-30 홈 화면 <!--POSTS--> 칸에 최근 3편 반영 (표식 밖은 건드리지 않음 — 네이버 소유확인 태그 보존)
-    home = DOCS / "index.html"; src = home.read_text(encoding="utf-8")
-    if src.count("<!--POSTS-->") == 1 and src.count("<!--/POSTS-->") == 1:
-        lis = "".join(f'\n    <li><a href="posts/{n}"><span class="d">{d}</span><span class="t">{t}</span></a></li>' for n, d, t in recent[:3])
-        a = src.index("<!--POSTS-->") + len("<!--POSTS-->"); b = src.index("<!--/POSTS-->")
-        home.write_text(src[:a] + f'\n  <ul class="posts">{lis}\n  </ul>\n  ' + src[b:], encoding="utf-8")
+def choose_topic(title, tags):
+    for text in [title, " ".join(tags)]:
+        for pattern, category in [
+            (r"수행\s*평가|탐구\s*보고서", "수행평가"),
+            (r"시험\s*일정|학사\s*일정|중간고사\s*일정|기말고사\s*일정|시험\s*기간", "시험 일정"),
+            (r"진학|입시|과목\s*선택|선택\s*과목|대입|수시|정시", "진학·과목"),
+            (r"기출|출제|내신\s*분석|중간고사|기말고사|시험\s*분석", "내신 분석"),
+        ]:
+            if re.search(pattern, text):
+                return category
+    return "수업 기록"
+
+def extract(pattern, source):
+    match = re.search(pattern, source, flags=re.S)
+    if not match:
+        raise ValueError(f"홈페이지 틀에서 필요한 부분을 찾지 못했습니다. {pattern}")
+    return match[1]
+
+def read_posts():
+    # 기존 글은 파일명·제목·분류·본문을 읽기만 한다.
+    entries = {}
+    for path in sorted(POSTS.glob("20*.html"), reverse=True):
+        src = path.read_text(encoding="utf-8")
+        entries[path.name] = (
+            extract(r"<h1>(.*?)</h1>", src),
+            extract(r'<div class="j-byline"><a [^>]+>(.*?)</a>', src),
+            extract(r'<div class="j-body">(.*?)</div>\s*</article>', src),
+        )
+    return entries
+
+def build_index(entries=None):
+    # 목록과 홈의 해당 부분만 교체한다. 공유 정보, 인증, 학교별 자료와 로고는 그대로 둔다.
+    if entries is None:
+        entries = read_posts()
+    index = POSTS / "index.html"
+    home = DOCS / "index.html"
+    listing = index.read_text(encoding="utf-8")
+    front = home.read_text(encoding="utf-8")
+    rows = extract(r'<ul class="j-list">(.*?)</ul>', listing)
+    count = extract(r'<span role="status"[^>]*>(전체 \d+편)</span>', listing)
+    news = extract(r'<section [^>]*id="journal"[^>]*>.*?<ul class="news">(.*?)</ul>', front)
+    arrow = extract(r'(<svg\b.*?</svg>)', news)
+    items, recent = [], []
+    for name in sorted(entries, reverse=True):
+        title, topic, body = entries[name]
+        date = name[:10]
+        searchable = html.unescape(re.sub(r"<[^>]*>", " ", body))
+        query = html.escape(" ".join(re.sub(r"https?://\S+", "", searchable).split()))
+        items.append(f'''<li data-topic="{topic}" data-text="{query}">
+        <a href="/posts/{name}">
+          <span class="j-type">{topic}</span>
+          <span class="j-title">{title}</span>
+          <time datetime="{date}">{date.replace('-', '. ')}</time>
+          <span class="j-arrow" aria-hidden="true">→</span>
+        </a></li>''')
+        if len(recent) < 3:
+            recent.append(f'<li><a href="/posts/{name}"><time datetime="{date}">{date[2:].replace("-", ".")}</time><span>{title}</span>{arrow}</a></li>')
+    listing = listing.replace(f'>{count}</span>', f'>전체 {len(items)}편</span>', 1).replace(rows, "\n".join(items), 1)
+    index.write_text(listing, encoding="utf-8")
+    start = front.index(news, front.index('id="journal"'))
+    home.write_text(front[:start] + "".join(recent) + front[start + len(news):], encoding="utf-8")
     return len(items)
 
 def build_sitemap():
@@ -188,10 +223,25 @@ def main():
     ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": title, "datePublished": date, "inLanguage": "ko",
                      "author": {"@type": "Organization", "name": "신수학학원 후곡캠퍼스"}, "publisher": {"@type": "Organization", "name": "신수학학원 후곡캠퍼스"},
                      "mainEntityOfPage": url, "about": tags[:10]}, ensure_ascii=False)
-    page = PAGE.format(title=html.escape(title), h1=html.escape(screen_title(title)), desc=html.escape(desc), url=url, ld=ld, date=date, body=md_to_html(body_md),
-                       tags=" ".join("#" + t for t in tags[:30]))
+    posts = read_posts()
+    topic = posts[fname][1] if fname in posts else choose_topic(title, tags)
+    h1 = html.escape(screen_title(title))
+    body = md_to_html(body_md).replace("<h3>", "<h2>").replace("</h3>", "</h2>")
+    body = re.sub(r"<p>■\s*(.*?)</p>", r"<h2>\1</h2>", body)
+    body = body.replace("<p>▶", '<p class="j-points">▶').replace("<p>※", '<p class="j-source">※')
+    # 같은 주제의 최근 글부터 두 편을 연결한다. 수정 발행 때 자신은 제외한다.
+    candidates = sorted((n for n in posts if n != fname), key=lambda n: posts[n][1] != topic)
+    related = "".join(f'<li><a href="/posts/{n}">{posts[n][0]}<span aria-hidden="true">→</span></a></li>' for n in candidates[:2])
+    listing = (POSTS / "index.html").read_text(encoding="utf-8")
+    header = extract(r'(<link rel="icon".*?<main id="main">)', listing)
+    footer = extract(r'(</main>.*?</html>)', listing)
+    page = PAGE.format(title=html.escape(title), h1=h1, desc=html.escape(desc), url=url, ld=ld.replace("<", r"\u003c"),
+                       date=date, day=date.replace("-", ". "), body=body, header=header, footer=footer,
+                       topic=topic, topic_url=urllib.parse.quote(topic), related=related)
+    posts[fname] = (h1, topic, body)
+    n = build_index(posts)
     POSTS.joinpath(fname).write_text(page, encoding="utf-8")
-    n = build_index(); build_sitemap()
+    build_sitemap()
     print(f"생성 {fname} · 목록 {n}편 · sitemap 갱신")
     if push:
         subprocess.run(["git", "add", "docs"], cwd=ROOT, check=True)

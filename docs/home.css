@@ -1,0 +1,240 @@
+/* 손풀이와 질문 */
+.kicker{font-size:15px;font-weight:680;color:var(--green);letter-spacing:-.025em;line-height:1.5}
+.kicker span{font-weight:520;display:inline-flex;align-items:center}
+.kicker span:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;display:inline-block;margin:0 10px 3px 8px}
+.opening{display:grid;grid-template-columns:1fr 1.01fr;align-items:center;gap:6%;padding:clamp(60px,6.2vw,95px) 0 clamp(55px,6vw,88px)}
+.opening h1{margin:20px 0 24px;font-size:clamp(37px,4.57vw,60px);line-height:1.22;letter-spacing:-.065em}
+.cover-copy>p:not(.kicker){color:#40504c;max-width:25em;font-size:clamp(16px,1.38vw,19px);line-height:1.72;letter-spacing:-.03em;text-wrap:pretty}
+.cover-copy>p+p{margin-top:8px}
+.cover-copy strong,.answer strong,.reading strong{color:var(--green);font-weight:670}
+.cover-copy .readlink{margin-top:18px;gap:18px;border-bottom:1px solid var(--green);min-height:36px}
+.cover-copy .readlink:hover{text-decoration:none}
+.hero-work button,.pic{display:block;position:relative;width:100%;overflow:hidden;cursor:zoom-in;border-radius:3px}
+.hero-work button{background:#edece5;padding:7% 6% 10%;isolation:isolate}
+.hero-work button:before{content:'';position:absolute;inset:0;background:linear-gradient(124deg,#fbfcf799,transparent 51%,#d8d8c91f);z-index:-1}
+.sheet{position:relative;display:block;width:100%;aspect-ratio:1.65;overflow:hidden;background:white;box-shadow:0 1px 2px #14292314,0 8px 18px #423b2412}
+.sheet img,.sheet svg{position:absolute;width:155%;max-width:none;height:auto;left:-27.5%;top:50%;transform:translateY(-56%);transition:width .35s,left .35s}
+.hero-work button:hover .sheet :is(img,svg){width:161%;left:-30.5%}
+.enlarge,.zoom{position:absolute;background:#fffffff2;color:var(--ink);display:flex;align-items:center;justify-content:center}
+.enlarge{gap:6px;bottom:11px;right:12px;padding:7px 12px;line-height:1.4;font-weight:590;border-radius:4px;font-size:14px;box-shadow:0 1px 4px #172e2d0f}
+.zoom{width:36px;height:36px;right:10px;bottom:10px;border-radius:50%}
+.pic img{width:100%;object-fit:cover;transition:transform .35s}
+.pic:hover img{transform:scale(1.026)}
+figcaption{font-size:14px;color:var(--muted);line-height:1.55;margin-top:11px}
+.hero-work figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero-work figcaption a{white-space:nowrap;color:var(--green);font-weight:620;display:inline-flex;align-items:center;gap:5px;min-height:32px}
+.hero-work figcaption a:hover{text-decoration:underline;text-underline-offset:4px}
+.cover-copy .readlink .arrow{transform:rotate(90deg)}
+.cover-copy .readlink:hover .arrow{transform:translateY(3px) rotate(90deg)}
+.note{font-size:15.5px;color:var(--muted);line-height:1.6}
+.split{display:grid;grid-template-columns:32% minmax(0,1fr);gap:7%}
+.stories{padding:49px 0 98px;border-top:2px solid var(--green)}
+.split h2{font-size:clamp(29px,2.8vw,40px)}
+.stories .note{margin-top:15px}
+.questions{margin-top:-18px}
+.questions details{border-bottom:1px solid var(--line);scroll-margin-top:12px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:18px;list-style:none;font-weight:560;line-height:1.5;font-size:clamp(18px,1.57vw,22px);padding:21px 1px;transition:color .15s;cursor:pointer;letter-spacing:-.038em}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';height:18px;width:18px;flex:none;background:linear-gradient(var(--green),var(--green)) center/100% 1.7px no-repeat,linear-gradient(var(--green),var(--green)) center/1.7px 100% no-repeat}
+details[open] summary:after{background-size:100% 1.7px,0 0}
+summary:hover,details[open] summary{color:var(--green)}
+details[open] summary{font-weight:670}
+.answer{padding:0 5% 25px 1px;line-height:1.8;color:#3c504c}
+.answer p+p,.answer .readlink{margin-top:13px}
+.answer blockquote{padding:0 0 0 16px;border-left:2px solid var(--green);margin:20px 0;font-weight:620;color:var(--green)}
+.mini-work{display:grid;align-items:center;grid-template-columns:39% 1fr;gap:26px}
+.mini-work img{border:1px solid var(--line)}
+.contrast{padding:18px 22px;background:var(--soft);margin:20px 0;font-size:16px}
+.contrast div+div{margin-top:11px}
+.contrast dt{color:var(--green);font-weight:640}
+/* 한 학생의 기록 */
+.block{padding-block:clamp(74px,8vw,112px)}
+.midblock{padding-block:72px;border-bottom:1px solid var(--line)}
+.feature,.consult{background:var(--deep);color:#fffefa}
+.feature>.wrap{display:grid;grid-template-columns:43% 1fr;gap:10%;padding-block:80px}
+.feature .kicker,.consult .kicker{color:#b2decb}
+.feature .readlink{color:#fffefa;margin-top:24px}
+.month-info h2,.visit-copy h2,.way-copy h2{margin:20px 0 25px}
+.month-info h2{font-size:clamp(30px,3vw,41px)}
+.month-info p:not(.kicker),.diary li p,.consult p{color:#e5efea}
+.month-info p:not(.kicker){max-width:24em}
+.diary{list-style:none}
+.diary li{position:relative;padding:0 0 25px 28px}
+.diary li:last-child{padding-bottom:0}
+.diary li:not(:last-child):before{content:'';position:absolute;left:4px;top:11px;height:100%;border-left:1px solid #6b9389}
+.diary li:after{content:'';position:absolute;left:0;top:9px;width:9px;height:9px;border-radius:50%;background:#b2decb}
+.diary li h3{font-size:18px;margin-bottom:7px;letter-spacing:-.025em}
+.diary li p{font-size:16px;line-height:1.68}
+/* 수업과 리포트 */
+.way-intro,.report,.reading,.location-inner{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.way-copy{grid-column:2}
+.director{grid-area:1/1}
+.director img{aspect-ratio:1.23;object-position:center 37%}
+.way-copy p:not(.kicker),.report p:not(.kicker,.note),.reading p:not(.kicker){color:#3c504c}
+.way-copy p+p,.way-copy .readlink,.report .note,.reading p+p{margin-top:14px}
+.report,.fee,.shelf{padding-top:58px;border-top:1px solid var(--line);margin-top:67px}
+.report h3,.reading h3{font-size:clamp(23px,2.3vw,31px);margin:14px 0 18px}
+.contact-sheet,.tour{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.contact-sheet{grid-template-columns:repeat(2,1fr);gap:10px}
+.contact-sheet img{aspect-ratio:1.58}
+.contact-sheet .pic,.tour .pic{border:1px solid var(--line)}
+/* 학교와 교재 */
+.learning{background:var(--soft)}
+.school-intro{align-items:end;margin-bottom:40px}
+.school-intro h2{margin-top:14px}
+.school-intro>p{font-size:18px;max-width:29em;color:#40534b}
+.selector{background:var(--paper);padding:34px 40px 42px;border-top:2px solid var(--green)}
+.school-pick,.shelf-head,.terms,.section-head,.routes,.visit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.school-pick{font-size:16px;font-weight:620}
+.school-pick select{font-size:17px;border:1px solid #9fafa9;min-height:46px;padding:8px 15px;background:white;color:var(--green);font-weight:670;border-radius:4px;min-width:195px;cursor:pointer}
+.school-results [data-school]{display:flex;align-items:flex-start;justify-content:space-between;gap:5%;margin-top:28px}
+.school-files{flex:1;min-width:0}
+.school-files h3{font-size:20px;letter-spacing:-.03em;margin-bottom:12px}
+.school-files .readlink{margin-top:12px}
+.school-books{display:flex;gap:18px;align-items:flex-start;flex:none;padding-top:2px}
+.school-books figure{width:clamp(115px,11.2vw,145px)}
+.news{border-top:1px solid #9aaca4;list-style:none}
+.news a{display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:550;line-height:1.52}
+.news a:hover{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+.news time{color:var(--muted);font-size:14px;font-weight:450;white-space:nowrap}
+.news .arrow{width:19px;align-self:center;margin-left:auto}
+.selector+.note{margin-top:16px}
+.shelf-head{justify-content:space-between;gap:12px}
+.shelf-head span{font-size:15px;color:var(--muted)}
+.shelf h3{font-size:clamp(23px,2.55vw,33px)}
+.terms{border-bottom:1px solid #ccd6cf;margin:18px 0 30px;gap:32px}
+.terms button{font-size:17px;font-weight:530;color:var(--muted);padding:13px 0 11px;border-bottom:3px solid transparent}
+.terms [aria-pressed=true]{font-weight:740;color:var(--green);border-color:var(--green)}
+.covers{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+:is(.school-books,.covers) .pic{border:1px solid #d7dcd7;box-shadow:0 4px 8px #102e2210;border-radius:1px}
+:is(.school-books,.covers) .pic img{aspect-ratio:420/594;object-fit:contain;background:white}
+:is(.school-books,.covers) .zoom{background:#ffffffdd;border:1px solid #dce3df;bottom:6px;right:6px;width:29px;height:29px}
+:is(.school-books,.covers) figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
+.shelf>.readlink{margin-top:20px}
+/* 공간과 상담 */
+.section-head{margin-bottom:34px;justify-content:space-between}
+.reading{gap:6%;grid-template-columns:1.4fr 1fr}
+.reading img{aspect-ratio:1.66;object-position:50% 50%}
+.reading h3{font-size:clamp(26px,2.7vw,37px);max-width:12.5em;text-wrap:pretty}
+.tour{margin-top:20px}
+.tour img{aspect-ratio:1.55}
+.tour figcaption{font-weight:550;color:var(--ink);font-size:16px}
+.fee{display:grid;grid-template-columns:1.05fr 1fr 1fr;gap:5%}
+.fee h2{font-size:clamp(26px,2.55vw,33px)}
+.fee dl>div{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding:12px 0}
+.fee dl>div:first-child{padding-top:0}
+.fee dd{font-weight:650}
+.fee .note{margin-top:14px;font-size:14.5px}
+.consult .block{padding-block:76px}
+.visit-copy{grid-template-columns:38% 1fr;gap:7%}
+.visit-copy h2{font-size:clamp(28px,3.1vw,41px);margin-bottom:0}
+.visit-copy p+p{margin-top:12px}
+.visit-copy .price-tag{margin-top:26px;color:white;font-weight:670}
+.visit-actions{margin-top:15px;gap:24px}
+.consult .solidlink{color:var(--deep);background:var(--paper)}
+.consult .solidlink:hover{background:#d9eee4}
+.phone{display:inline-flex;min-height:44px;align-items:center;font-size:20px;font-weight:620;letter-spacing:0}
+#journal .readlink{margin-top:10px}
+#location{border-bottom:none}
+.location-inner{grid-template-columns:1fr 42%;gap:9%}
+.location-inner address{margin:20px 0 10px;font-style:normal}
+.location-inner .pic img{aspect-ratio:1.6;object-position:50% 9%}
+.routes .readlink{padding-right:6px}
+.routes{gap:24px;margin-top:8px}
+@media(max-width:1000px){
+.opening{gap:4%;grid-template-columns:1.08fr 1fr}
+.split{gap:5%;grid-template-columns:33% minmax(0,1fr)}
+.feature>.wrap{gap:6%}
+.covers{grid-template-columns:repeat(3,1fr);gap:26px}
+.school-results [data-school]{flex-direction:column;gap:24px}
+.school-books{gap:20px}
+.school-books figure{width:145px}
+.school-files{width:100%}
+.fee{grid-template-columns:1fr 1fr;gap:28px 52px}
+.fee h2{grid-column:1/-1}
+.way-intro,.report{gap:5%}
+.director img{aspect-ratio:4/5;object-position:center}
+.reading{grid-template-columns:1.1fr 1fr;gap:5%}
+.reading img{aspect-ratio:1.12}
+.tour{grid-template-columns:repeat(2,1fr)}
+.visit-actions{gap:11px 16px}
+}
+@media(max-width:790px){
+.split,.feature>.wrap,.way-intro,.report,.reading,.location-inner{grid-template-columns:1fr;gap:28px}
+.questions{margin:0;border-top:1px solid var(--line)}
+.opening{grid-template-columns:1fr;gap:30px}
+.opening h1{font-size:clamp(36px,6.8vw,49px)}
+.cover-copy>p:not(.kicker){max-width:none;font-size:17px}
+.sheet{aspect-ratio:2.25}
+.hero-work button{padding:5% 6% 8%}
+.month-info p:not(.kicker){max-width:none}
+.month-info h2 br{display:none}
+.feature>.wrap{gap:36px;padding-block:55px}
+.way-copy{grid-column:auto}
+.director{grid-area:auto}
+.director img{aspect-ratio:1.5;object-position:50% 28%}
+.contact-sheet img{aspect-ratio:1.45}
+.reading img{aspect-ratio:1.55}
+.reading h3{max-width:none}
+.midblock{padding-block:54px}
+.block{padding-block:60px}
+.consult .block{padding-block:58px}
+.stories{padding:36px 0 62px;gap:24px}
+.location-inner .pic{max-width:480px}
+.school-intro{margin-bottom:27px}
+.school-intro>p{max-width:none;font-size:16px}
+#journal>div{display:flex;justify-content:space-between;align-items:center}
+#journal .readlink{margin:0}
+}
+@media(max-width:600px){
+.opening{padding:38px 0 40px;gap:19px}
+.opening h1{font-size:clamp(30px,9vw,41px);margin:12px 0 18px;letter-spacing:-.062em}
+.kicker{font-size:14px}
+.cover-copy>p:not(.kicker){font-size:16px;line-height:1.67}
+.cover-copy .readlink{margin-top:14px;font-size:15px}
+.hero-work button{padding:5% 5% 10%}
+.sheet{aspect-ratio:1.98}
+.sheet :is(img,svg){width:178%;left:-39%}
+.hero-work button:hover .sheet :is(img,svg){width:182%;left:-41%}
+.enlarge{font-size:12px;bottom:6px;right:8px;padding:6px 10px}
+.enlarge svg{width:16px}
+.hero-work figcaption{font-size:13px;margin-top:8px}
+.stories{padding-top:29px}
+.stories .note{margin-top:8px}
+summary{font-size:17px;padding:17px 0;gap:15px}
+summary:after{width:15px;height:15px}
+.answer{padding-right:0;font-size:16px}
+.contrast{font-size:15px}
+.mini-work{grid-template-columns:1fr;gap:18px}
+.mini-work .pic{max-width:295px}
+.month-info h2,.way-copy h2,.visit-copy h2{margin-top:14px}
+.month-info h2 br{display:inline}
+.month-info h2{font-size:clamp(22px,6.8vw,31px)}
+.diary li{padding-left:22px}
+.diary li p{font-size:15.5px}
+.report,.fee,.shelf{margin-top:40px;padding-top:38px}
+.fee{grid-template-columns:1fr;gap:28px}
+.selector{padding:19px 16px 23px}
+.school-pick{justify-content:space-between;gap:12px}
+.school-pick select{flex:1;min-width:0}
+.school-results [data-school]{margin-top:22px}
+.school-books{width:100%;gap:14px}
+.school-books figure{width:calc(50% - 7px)}
+.news a{font-size:16px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.news time{font-size:13px}
+.news .arrow{grid-area:1/2/3/3}
+.terms{gap:20px;margin-top:10px}
+.terms button{font-size:15.5px}
+.covers{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+:is(.school-books,.covers) figcaption span{font-size:13px}
+.section-head{gap:5px 18px;margin-bottom:19px}
+.section-head .readlink{font-size:15px}
+.tour{gap:16px 10px;margin-top:26px}
+.tour img{aspect-ratio:1.34}
+.tour figcaption{font-size:14px;margin-top:7px}
+.zoom{height:30px;width:30px;right:7px;bottom:7px}
+.zoom svg{width:16px}
+.visit-actions{flex-direction:column;align-items:flex-start;gap:10px}
+.visit-actions .solidlink{justify-content:space-between;width:100%}
+}
+@media(max-width:360px){.terms{justify-content:space-between;gap:0}.terms button{font-size:14px}.hero-work figcaption{font-size:12px}.section-head{align-items:flex-start;flex-direction:column}}
